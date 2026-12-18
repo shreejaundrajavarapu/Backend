@@ -7,5 +7,5 @@ import java.util.List;
 public interface VerificationLogRepository
         extends JpaRepository<VerificationLog, Long> {
 
-    List<VerificationLog> findByBusinessProfileId(Long profileId);
+    List<VerificationLog> findByBusinessProfile_Id(Long profileId);
 }

@@ -1,33 +1,53 @@
 package com.reloop.entity;
-import jakarta.persistence.*;
-import lombok.*;
+
 import java.time.LocalDateTime;
+
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
+import lombok.NoArgsConstructor;
+
 @Entity
-@Table(name= "business_profiles")
+@Table(name = "business_profiles")
 @Getter
 @Setter
 @NoArgsConstructor
 public class BusinessProfile {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
+
     @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "user_id", nullable = false, unique = true)
     private User user;
+
     @Column(name = "organization_name", nullable = false, length = 150)
     private String organizationName;
+
     @Column(name = "business_type", length = 100)
     private String businessType;
+
     @Enumerated(EnumType.STRING)
     @Column(name = "verification_status")
     private VerificationStatus verificationStatus = VerificationStatus.PENDING;
-    @Column(name = "service_area")
+
+    @Column(name = "service_area", length = 255)
     private String serviceArea;
-    @Column(name = "verification_notes")
+
+    @Column(name = "verification_notes", columnDefinition = "TEXT")
     private String verificationNotes;
+
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "verified_by")
     private User verifiedBy;
-    @Column(name = "verified_at")
+
+    @Column(name = "verified_at", insertable = false, updatable = false)
     private LocalDateTime verifiedAt;
+
+    @Column(name = "created_at", insertable = false, updatable = false)
+    private LocalDateTime createdAt;
+
+    @Column(name = "updated_at", insertable = false, updatable = false)
+    private LocalDateTime updatedAt;
 }

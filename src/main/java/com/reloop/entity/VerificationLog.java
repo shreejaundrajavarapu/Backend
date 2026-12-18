@@ -1,9 +1,10 @@
+
 package com.reloop.entity;
+
+import java.time.LocalDateTime;
 
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "verification_logs")
@@ -22,7 +23,7 @@ public class VerificationLog {
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "verifier_id", nullable = false)
-    private User verifier;
+    private User admin;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -31,11 +32,6 @@ public class VerificationLog {
     @Column(columnDefinition = "TEXT")
     private String notes;
 
-    @Column(name = "created_at", updatable = false)
+    @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
-
-    @PrePersist
-    protected void onCreate() {
-        createdAt = LocalDateTime.now();
-    }
 }

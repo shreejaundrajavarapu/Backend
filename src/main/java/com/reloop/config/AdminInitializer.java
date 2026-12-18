@@ -22,6 +22,36 @@ public class AdminInitializer {
     private final UserRoleRepository userRoleRepository;
     private final PasswordEncoder passwordEncoder;
 
+@Bean
+public CommandLineRunner createNetworkVerifier() {
+    return args -> {
+
+        String email = "verifier@reloop.com";
+
+        if (userRepository.existsByEmail(email)) {
+            return;
+        }
+
+        User verifier = new User();
+        verifier.setName("Network Verifier");
+        verifier.setEmail(email);
+        verifier.setPasswordHash(
+            passwordEncoder.encode("Verifier@12345")
+        );
+
+        userRepository.save(verifier);
+
+        UserRole userRole = new UserRole();
+        userRole.setUser(verifier);
+        userRole.setRole(Role.NETWORK_VERIFIER);
+
+        userRoleRepository.save(userRole);
+
+        System.out.println("Network Verifier Created Successfully!");
+    };
+}
+
+
     @Bean
     public CommandLineRunner createAdmin() {
         return args -> {

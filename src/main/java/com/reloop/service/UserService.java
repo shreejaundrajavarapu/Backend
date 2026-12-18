@@ -40,8 +40,10 @@ public class UserService {
         }
 
         User user = new User();
+
         user.setName(request.getName().trim());
         user.setEmail(request.getEmail().trim().toLowerCase());
+
         user.setPasswordHash(
                 passwordEncoder.encode(request.getPassword()));
 
@@ -50,16 +52,22 @@ public class UserService {
         UserRole userRole = new UserRole();
         userRole.setUser(savedUser);
         userRole.setRole(request.getRole());
+
         userRoleRepository.save(userRole);
 
         if (request.getRole() == Role.SUPPLIER) {
 
             BusinessProfile profile = new BusinessProfile();
+
             profile.setUser(savedUser);
+
             profile.setOrganizationName(
                     request.getOrganizationName().trim());
+
             profile.setBusinessType(request.getBusinessType());
-            profile.setVerificationStatus(VerificationStatus.PENDING);
+
+            profile.setVerificationStatus(
+                    VerificationStatus.PENDING);
 
             businessProfileRepository.save(profile);
         }

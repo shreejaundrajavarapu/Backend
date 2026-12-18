@@ -1,6 +1,9 @@
 
 package com.reloop.controller;
 
+import java.math.BigDecimal;
+import java.util.Map;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -27,5 +30,19 @@ public class HandoverProofController {
                 userId, exchangeId, proofUrl);
 
         return new ResponseEntity<>(proof, HttpStatus.CREATED);
+    }
+
+    @PostMapping("/{exchangeId}/confirm")
+    public ResponseEntity<HandoverProof> confirmHandover(
+            @PathVariable Long exchangeId,
+            @RequestParam Long userId,
+            @RequestBody Map<String, BigDecimal> body) {
+
+        HandoverProof proof = handoverProofService.confirmHandover(
+                userId,
+                exchangeId,
+                body.get("actualQuantity"));
+
+        return ResponseEntity.ok(proof);
     }
 }

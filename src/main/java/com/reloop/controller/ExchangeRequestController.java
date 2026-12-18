@@ -2,6 +2,7 @@
 package com.reloop.controller;
 
 import java.math.BigDecimal;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -30,5 +31,19 @@ public class ExchangeRequestController {
                 buyerId, listingId, requestedQty, proposedTerms);
 
         return new ResponseEntity<>(request, HttpStatus.CREATED);
+    }
+
+    @PatchMapping("/{id}")
+    public ResponseEntity<ExchangeRequest> respondToRequest(
+            @PathVariable Long id,
+            @RequestParam Long userId,
+            @RequestBody Map<String, String> body) {
+
+        String action = body.get("action");
+
+        ExchangeRequest request = exchangeRequestService.respondToRequest(
+                userId, id, action);
+
+        return ResponseEntity.ok(request);
     }
 }

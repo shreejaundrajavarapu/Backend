@@ -1,4 +1,8 @@
+
 package com.reloop.service;
+
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,24 +21,22 @@ public class HandoverProofService {
     private final UserRepository userRepository;
 
     @Transactional
-    public HandoverProof createProof(Long userId, Long exchangeId, String proofUrl) {
+    public HandoverProof createProof(
+            Long userId,
+            Long exchangeId,
+            String proofUrl) {
 
-        User user = userRepository.findById(userId)
+        userRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
         Exchange exchange = exchangeRepository.findById(exchangeId)
                 .orElseThrow(() -> new RuntimeException("Exchange not found"));
 
-        Long buyerId = exchange.getExchangeRequest().getBuyer().getId();
-        Long supplierId = exchange.getExchangeRequest()
-                .getMaterialListing().getSupplier().getId();
-
-        if (!userId.equals(buyerId) && !userId.equals(supplierId)) {
-            throw new RuntimeException("You are not part of this exchange");
-        }
+        validateParticipant(userId, exchange);
 
         if (exchange.getStatus() != ExchangeStatus.SCHEDULED) {
-            throw new RuntimeException("Proof can only be added for scheduled exchanges");
+            throw new RuntimeException(
+                    "Proof can only be added for scheduled exchanges");
         }
 
         if (proofRepository.findByExchange_Id(exchangeId).isPresent()) {
@@ -44,7 +46,102 @@ public class HandoverProofService {
         HandoverProof proof = new HandoverProof();
         proof.setExchange(exchange);
         proof.setProofUrl(proofUrl);
+        proof.setSupplierConfirmed(false);
+        proof.setBuyerConfirmed(false);
 
         return proofRepository.save(proof);
+    }
+
+    @Transactional
+    public HandoverProof confirmHandover(
+            Long userId,
+            Long exchangeId,
+            BigDecimal actualQuantity) {
+
+        userRepository.findById(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Exchange exchange = exchangeRepository.findById(exchangeId)
+                .orElseThrow(() -> new RuntimeException("Exchange not found"));
+
+        validateParticipant(userId, exchange);
+
+        if (exchange.getStatus() != ExchangeStatus.SCHEDULED) {
+            throw new RuntimeException(
+                    "Only scheduled exchanges can be confirmed");
+        }
+
+        if (actualQuantity == null ||
+                actualQuantity.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new RuntimeException("Invalid handover quantity");
+        }
+
+        HandoverProof proof = proofRepository.findByExchange_Id(exchangeId)
+                .orElseThrow(() -> new RuntimeException(
+                        "Handover proof not found. Create proof first"));
+
+        Long buyerId = exchange.getExchangeRequest().getBuyer().getId();
+
+        if (userId.equals(buyerId)) {
+
+            if (Boolean.TRUE.equals(proof.getBuyerConfirmed())) {
+                throw new RuntimeException(
+                        "Buyer has already confirmed");
+            }
+
+            proof.setBuyerQty(actualQuantity);
+            proof.setBuyerConfirmed(true);
+
+        } else {
+
+            if (Boolean.TRUE.equals(proof.getSupplierConfirmed())) {
+                throw new RuntimeException(
+                        "Supplier has already confirmed");
+            }
+
+            proof.setSupplierQty(actualQuantity);
+            proof.setSupplierConfirmed(true);
+        }
+
+        if (Boolean.TRUE.equals(proof.getBuyerConfirmed()) &&
+                Boolean.TRUE.equals(proof.getSupplierConfirmed())) {
+
+            proof.setConfirmedAt(LocalDateTime.now());
+
+            if (proof.getBuyerQty().compareTo(
+                    proof.getSupplierQty()) == 0) {
+
+                exchange.setStatus(ExchangeStatus.COMPLETED);
+
+            } else {
+
+                exchange.setStatus(ExchangeStatus.DISPUTED);
+
+                proof.setDiscrepancyNotes(
+                        "Supplier quantity and buyer quantity do not match");
+            }
+
+            exchange.setCompletedAt(LocalDateTime.now());
+            exchangeRepository.save(exchange);
+        }
+
+        return proofRepository.save(proof);
+    }
+
+    private void validateParticipant(Long userId, Exchange exchange) {
+
+        Long buyerId = exchange.getExchangeRequest()
+                .getBuyer().getId();
+
+        Long supplierId = exchange.getExchangeRequest()
+                .getMaterialListing()
+                .getSupplier()
+                .getUser()
+                .getId();
+
+        if (!userId.equals(buyerId) && !userId.equals(supplierId)) {
+            throw new RuntimeException(
+                    "You are not part of this exchange");
+        }
     }
 }

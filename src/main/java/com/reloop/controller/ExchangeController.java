@@ -1,7 +1,8 @@
 
 package com.reloop.controller;
 
-import java.math.BigDecimal;
+import java.time.LocalDateTime;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -19,15 +20,31 @@ public class ExchangeController {
 
     private final ExchangeService exchangeService;
 
+    // CREATE EXCHANGE
     @PostMapping
     public ResponseEntity<Exchange> createExchange(
             @RequestParam Long userId,
-            @RequestParam Long requestId,
-            @RequestParam BigDecimal agreedQty) {
+            @RequestParam Long requestId) {
 
         Exchange exchange = exchangeService.createExchange(
-                userId, requestId, agreedQty);
+                userId, requestId);
 
         return new ResponseEntity<>(exchange, HttpStatus.CREATED);
+    }
+
+    // SCHEDULE COLLECTION
+    @PostMapping("/{id}/schedule")
+    public ResponseEntity<Exchange> scheduleExchange(
+            @PathVariable Long id,
+            @RequestParam Long userId,
+            @RequestBody Map<String, String> body) {
+
+        LocalDateTime pickupSlot =
+                LocalDateTime.parse(body.get("pickupSlot"));
+
+        Exchange exchange = exchangeService.scheduleExchange(
+                userId, id, pickupSlot);
+
+        return ResponseEntity.ok(exchange);
     }
 }

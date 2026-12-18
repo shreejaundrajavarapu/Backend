@@ -39,13 +39,17 @@ public class HandoverProofService {
                     "Proof can only be added for scheduled exchanges");
         }
 
+        if (proofUrl == null || proofUrl.isBlank()) {
+            throw new RuntimeException("Proof URL is required");
+        }
+
         if (proofRepository.findByExchange_Id(exchangeId).isPresent()) {
             throw new RuntimeException("Handover proof already exists");
         }
 
         HandoverProof proof = new HandoverProof();
         proof.setExchange(exchange);
-        proof.setProofUrl(proofUrl);
+        proof.setProofUrl(proofUrl.trim());
         proof.setSupplierConfirmed(false);
         proof.setBuyerConfirmed(false);
 
@@ -111,7 +115,8 @@ public class HandoverProofService {
             if (proof.getBuyerQty().compareTo(
                     proof.getSupplierQty()) == 0) {
 
-                exchange.setStatus(ExchangeStatus.COMPLETED);
+                // Wait for Network Verifier approval
+                exchange.setStatus(ExchangeStatus.HANDED_OVER);
 
             } else {
 
@@ -121,7 +126,6 @@ public class HandoverProofService {
                         "Supplier quantity and buyer quantity do not match");
             }
 
-            exchange.setCompletedAt(LocalDateTime.now());
             exchangeRepository.save(exchange);
         }
 

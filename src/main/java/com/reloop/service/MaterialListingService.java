@@ -1,6 +1,8 @@
 
 package com.reloop.service;
 
+import java.math.BigDecimal;
+
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -20,6 +22,15 @@ public class MaterialListingService {
     @Transactional
     public MaterialListing createListing(
             MaterialListing listing, Long supplierId) {
+
+        if (listing == null) {
+            throw new RuntimeException("Listing details are required");
+        }
+
+        if (listing.getQuantity() == null ||
+                listing.getQuantity().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new RuntimeException("Quantity must be greater than zero");
+        }
 
         User supplier = userRepository.findById(supplierId)
                 .orElseThrow(() ->
@@ -44,6 +55,11 @@ public class MaterialListingService {
         }
 
         listing.setSupplier(profile);
+
+        // Initially, all listed quantity is available.
+        listing.setAvailableQuantity(listing.getQuantity());
+
+        listing.setStatus(ListingStatus.ACTIVE);
 
         return materialListingRepository.save(listing);
     }

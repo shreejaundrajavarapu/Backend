@@ -1,4 +1,7 @@
+
 package com.reloop.service;
+
+import java.time.LocalDateTime;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -17,6 +20,7 @@ public class NetworkVerifierService {
     private final UserRepository userRepository;
     private final UserRoleRepository userRoleRepository;
     private final ExchangeRepository exchangeRepository;
+    private final HandoverProofRepository proofRepository;
 
     @Transactional
     public ListingFlag reviewFlag(
@@ -39,6 +43,10 @@ public class NetworkVerifierService {
         ListingFlag flag = listingFlagRepository.findById(flagId)
                 .orElseThrow(() -> new RuntimeException("Flag not found"));
 
+        if (flag.getStatus() != ListingFlagStatus.PENDING) {
+            throw new RuntimeException("Flag has already been reviewed");
+        }
+
         if (decision != ListingFlagStatus.RESOLVED
                 && decision != ListingFlagStatus.DISMISSED) {
             throw new RuntimeException("Invalid review decision");
@@ -46,6 +54,7 @@ public class NetworkVerifierService {
 
         flag.setStatus(decision);
         flag.setReviewedBy(verifier);
+        flag.setReviewedAt(LocalDateTime.now());
         flag.setResolutionNotes(notes);
 
         if (decision == ListingFlagStatus.DISMISSED) {
@@ -59,22 +68,50 @@ public class NetworkVerifierService {
     @Transactional
     public Exchange verifyCompletedExchange(Long verifierId, Long exchangeId) {
 
+        User verifier = userRepository.findById(verifierId)
+                .orElseThrow(() -> new RuntimeException("Verifier not found"));
+
         boolean isVerifier = userRoleRepository.findByUser_Id(verifierId)
                 .stream()
                 .anyMatch(role -> role.getRole() == Role.NETWORK_VERIFIER);
 
         if (!isVerifier) {
-            throw new RuntimeException("Only Network Verifiers can verify exchanges");
+            throw new RuntimeException(
+                    "Only Network Verifiers can verify exchanges");
         }
 
         Exchange exchange = exchangeRepository.findById(exchangeId)
                 .orElseThrow(() -> new RuntimeException("Exchange not found"));
 
         if (exchange.getStatus() != ExchangeStatus.HANDED_OVER) {
-            throw new RuntimeException("Exchange must be handed over before verification");
+            throw new RuntimeException(
+                    "Exchange must be handed over before verification");
         }
 
+        HandoverProof proof = proofRepository.findByExchange_Id(exchangeId)
+                .orElseThrow(() -> new RuntimeException(
+                        "Handover proof not found"));
+
+        if (!Boolean.TRUE.equals(proof.getBuyerConfirmed())
+                || !Boolean.TRUE.equals(proof.getSupplierConfirmed())) {
+            throw new RuntimeException(
+                    "Both parties must confirm handover first");
+        }
+
+        if (proof.getBuyerQty() == null
+                || proof.getSupplierQty() == null
+                || proof.getBuyerQty().compareTo(proof.getSupplierQty()) != 0) {
+            throw new RuntimeException(
+                    "Handover quantities do not match");
+        }
+
+        proof.setReviewedBy(verifier);
+        proof.setReviewedAt(LocalDateTime.now());
+
         exchange.setStatus(ExchangeStatus.COMPLETED);
+        exchange.setCompletedAt(LocalDateTime.now());
+
+        proofRepository.save(proof);
 
         return exchangeRepository.save(exchange);
     }

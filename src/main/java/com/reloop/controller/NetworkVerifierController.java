@@ -10,7 +10,8 @@ import com.reloop.entity.Exchange;
 import com.reloop.service.NetworkVerifierService;
 
 import lombok.RequiredArgsConstructor;
-
+import com.reloop.entity.BusinessProfile;
+import com.reloop.entity.VerificationStatus;
 @RestController
 @RequestMapping("/api/verifier")
 @RequiredArgsConstructor
@@ -30,7 +31,19 @@ public class NetworkVerifierController {
 
         return ResponseEntity.ok(flag);
     }
+    @PatchMapping("/suppliers/{profileId}/review")
+    public ResponseEntity<BusinessProfile> reviewSupplier(
+            @PathVariable Long profileId,
+            @RequestParam Long verifierId,
+            @RequestParam VerificationStatus decision,
+            @RequestParam(required = false) String notes) {
 
+        BusinessProfile profile =
+                networkVerifierService.reviewSupplier(
+                        verifierId, profileId, decision, notes);
+
+        return ResponseEntity.ok(profile);
+    }
     @PatchMapping("/exchanges/{exchangeId}/verify")
     public ResponseEntity<Exchange> verifyExchange(
             @PathVariable Long exchangeId,

@@ -15,6 +15,10 @@ public class UserRegistrationRequest {
     @Email
     @NotBlank
     private String email;
+    
+    @NotBlank
+    @Pattern(regexp = "\\d{6}", message = "OTP must be 6 digits")
+    private String otp;
 
     @NotBlank
     @Size(min = 8)

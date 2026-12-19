@@ -21,7 +21,7 @@ public class NetworkVerifierService {
     private final UserRoleRepository userRoleRepository;
     private final ExchangeRepository exchangeRepository;
     private final HandoverProofRepository proofRepository;
-
+    private final BusinessProfileRepository businessProfileRepository;
     @Transactional
     public ListingFlag reviewFlag(
             Long verifierId,
@@ -66,14 +66,63 @@ public class NetworkVerifierService {
     }
 
     @Transactional
-    public Exchange verifyCompletedExchange(Long verifierId, Long exchangeId) {
+    public BusinessProfile reviewSupplier(
+            Long verifierId,
+            Long profileId,
+            VerificationStatus decision,
+            String notes) {
 
         User verifier = userRepository.findById(verifierId)
-                .orElseThrow(() -> new RuntimeException("Verifier not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Verifier not found"));
 
-        boolean isVerifier = userRoleRepository.findByUser_Id(verifierId)
+        boolean isVerifier = userRoleRepository
+                .findByUser_Id(verifierId)
                 .stream()
-                .anyMatch(role -> role.getRole() == Role.NETWORK_VERIFIER);
+                .anyMatch(role ->
+                        role.getRole() == Role.NETWORK_VERIFIER);
+
+        if (!isVerifier) {
+            throw new RuntimeException(
+                    "Only Network Verifiers can approve suppliers");
+        }
+
+        BusinessProfile profile = businessProfileRepository
+                .findById(profileId)
+                .orElseThrow(() ->
+                        new RuntimeException("Supplier profile not found"));
+
+        if (profile.getVerificationStatus()
+                != VerificationStatus.PENDING) {
+            throw new RuntimeException(
+                    "Supplier has already been reviewed");
+        }
+
+        if (decision != VerificationStatus.VERIFIED
+                && decision != VerificationStatus.REJECTED) {
+            throw new RuntimeException("Invalid decision");
+        }
+
+        profile.setVerificationStatus(decision);
+        profile.setVerificationNotes(notes);
+        profile.setVerifiedBy(verifier);
+
+        return businessProfileRepository.save(profile);
+    }
+    @Transactional
+    public Exchange verifyCompletedExchange(
+            Long verifierId,
+            Long exchangeId) {
+
+        User verifier = userRepository.findById(verifierId)
+                .orElseThrow(() ->
+                        new RuntimeException("Verifier not found"));
+
+        boolean isVerifier = userRoleRepository
+                .findByUser_Id(verifierId)
+                .stream()
+                .anyMatch(role ->
+                        role.getRole() == Role.NETWORK_VERIFIER);
 
         if (!isVerifier) {
             throw new RuntimeException(
@@ -81,16 +130,18 @@ public class NetworkVerifierService {
         }
 
         Exchange exchange = exchangeRepository.findById(exchangeId)
-                .orElseThrow(() -> new RuntimeException("Exchange not found"));
+                .orElseThrow(() ->
+                        new RuntimeException("Exchange not found"));
 
         if (exchange.getStatus() != ExchangeStatus.HANDED_OVER) {
             throw new RuntimeException(
                     "Exchange must be handed over before verification");
         }
 
-        HandoverProof proof = proofRepository.findByExchange_Id(exchangeId)
-                .orElseThrow(() -> new RuntimeException(
-                        "Handover proof not found"));
+        HandoverProof proof = proofRepository
+                .findByExchange_Id(exchangeId)
+                .orElseThrow(() ->
+                        new RuntimeException("Handover proof not found"));
 
         if (!Boolean.TRUE.equals(proof.getBuyerConfirmed())
                 || !Boolean.TRUE.equals(proof.getSupplierConfirmed())) {
@@ -100,7 +151,8 @@ public class NetworkVerifierService {
 
         if (proof.getBuyerQty() == null
                 || proof.getSupplierQty() == null
-                || proof.getBuyerQty().compareTo(proof.getSupplierQty()) != 0) {
+                || proof.getBuyerQty().compareTo(
+                        proof.getSupplierQty()) != 0) {
             throw new RuntimeException(
                     "Handover quantities do not match");
         }

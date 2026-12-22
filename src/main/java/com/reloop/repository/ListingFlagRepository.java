@@ -13,4 +13,9 @@ public interface ListingFlagRepository
     List<ListingFlag> findByStatus(ListingFlagStatus status);
 
     List<ListingFlag> findByMaterialListing_Id(Long listingId);
+
+    boolean existsByMaterialListing_IdAndReporter_IdAndStatus(
+            Long listingId,
+            Long reporterId,
+            ListingFlagStatus status);
 }

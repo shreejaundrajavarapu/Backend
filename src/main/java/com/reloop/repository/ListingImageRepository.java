@@ -10,4 +10,6 @@ public interface ListingImageRepository
         extends JpaRepository<ListingImage, Long> {
 
     List<ListingImage> findByMaterialListing_Id(Long listingId);
+
+    java.util.Optional<ListingImage> findByFileUrl(String fileUrl);
 }

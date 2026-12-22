@@ -21,6 +21,7 @@ public class ExchangeRequestService {
     private final UserRepository userRepository;
     private final UserRoleRepository userRoleRepository;
     private final ExchangeNegotiationRepository negotiationRepository;
+    private final NotificationService notificationService;
 
     @Transactional
     public ExchangeRequest createRequest(
@@ -64,7 +65,13 @@ public class ExchangeRequestService {
         request.setProposedTerms(proposedTerms);
         request.setStatus(ExchangeRequestStatus.PENDING);
 
-        return exchangeRequestRepository.save(request);
+        ExchangeRequest savedRequest = exchangeRequestRepository.save(request);
+        notificationService.sendNotification(
+                listing.getSupplier().getUser().getId(),
+                "New material request",
+                "A buyer submitted request #" + savedRequest.getId()
+                        + " for your " + listing.getCategory() + " listing.");
+        return savedRequest;
     }
 
   
@@ -126,7 +133,13 @@ public ExchangeRequest respondToRequest(
 
     request.setRespondedAt(LocalDateTime.now());
 
-    return exchangeRequestRepository.save(request);
+    ExchangeRequest savedRequest = exchangeRequestRepository.save(request);
+    Long recipientId = isBuyer ? supplierId : buyerId;
+    notificationService.sendNotification(
+            recipientId,
+            "Material request " + response.toLowerCase(),
+            "Request #" + requestId + " was " + response.toLowerCase() + ".");
+    return savedRequest;
 }
 
 }

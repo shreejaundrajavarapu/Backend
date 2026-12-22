@@ -24,12 +24,17 @@ public class MaterialListingService {
             MaterialListing listing, Long supplierId) {
 
         if (listing == null) {
-            throw new RuntimeException("Listing details are required");
+            throw new IllegalArgumentException("Listing details are required");
         }
 
         if (listing.getQuantity() == null ||
                 listing.getQuantity().compareTo(BigDecimal.ZERO) <= 0) {
-            throw new RuntimeException("Quantity must be greater than zero");
+            throw new IllegalArgumentException("Quantity must be greater than zero");
+        }
+
+        if (listing.getUnitPrice() == null ||
+                listing.getUnitPrice().compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("Unit price must be greater than zero");
         }
 
         User supplier = userRepository.findById(supplierId)

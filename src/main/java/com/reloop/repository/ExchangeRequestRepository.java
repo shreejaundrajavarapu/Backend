@@ -15,6 +15,9 @@ public interface ExchangeRequestRepository
 
     List<ExchangeRequest> findByMaterialListing_Supplier_Id(Long supplierId);
 
+    List<ExchangeRequest> findByBuyer_IdOrMaterialListing_Supplier_User_IdOrderByIdDesc(
+            Long buyerId, Long supplierUserId);
+
     List<ExchangeRequest> findByStatus(ExchangeRequestStatus status);
 
     @Query("""

@@ -43,4 +43,19 @@ public class Exchange {
 
     @Column(name = "created_at", insertable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    @Column(name = "buyer_schedule_confirmed", nullable = false)
+    private boolean buyerScheduleConfirmed = false;
+
+    @Column(name = "supplier_schedule_confirmed", nullable = false)
+    private boolean supplierScheduleConfirmed = false;
+
+    @Column(name = "schedule_locked", nullable = false)
+    private boolean scheduleLocked = false;
+
+    @Column(name = "reschedule_requested_by")
+    private Long rescheduleRequestedBy;
+
+    @Column(name = "reschedule_proposed_slot")
+    private LocalDateTime rescheduleProposedSlot;
 }

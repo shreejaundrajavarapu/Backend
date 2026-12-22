@@ -18,6 +18,7 @@ public class ExchangeNegotiationService {
     private final ExchangeRequestRepository requestRepository;
     private final UserRepository userRepository;
     private final UserRoleRepository userRoleRepository;
+    private final NotificationService notificationService;
 
     @Transactional
     public ExchangeNegotiation createNegotiation(
@@ -79,6 +80,13 @@ public class ExchangeNegotiationService {
         request.setStatus(ExchangeRequestStatus.COUNTERED);
         requestRepository.save(request);
 
-        return negotiationRepository.save(negotiation);
+        ExchangeNegotiation savedNegotiation = negotiationRepository.save(negotiation);
+        Long recipientId = userId.equals(buyerId) ? supplierId : buyerId;
+        notificationService.sendNotification(
+                recipientId,
+                "New counter-offer",
+                "A new offer was submitted for request #" + requestId
+                        + " at quantity " + proposedQuantity.toPlainString() + ".");
+        return savedNegotiation;
     }
 }

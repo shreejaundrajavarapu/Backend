@@ -1,0 +1,119 @@
+warning: in the working copy of '.gitattributes', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.gitignore', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of '.mvn/wrapper/maven-wrapper.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'pom.xml', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/ReLoopMarketApplication.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/config/AdminInitializer.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/config/PasswordConfig.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/config/SecurityConfig.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/AuthController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/BusinessProfileController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/CircularityReportController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/EmailOtpController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/ExchangeController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/ExchangeNegotiationController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/ExchangeRequestController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/HandoverProofController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/ListingFlagController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/MaterialListingController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/NetworkVerifierController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/NotificationController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/controller/UserController.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/dto/CircularityReportResponse.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/dto/UserRegistrationRequest.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/dto/UserResponse.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/BusinessProfile.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ConditionGrade.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/EmailOtp.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/Exchange.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ExchangeNegotiation.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ExchangeRequest.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ExchangeRequestStatus.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ExchangeStatus.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/HandoverProof.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ListingFlag.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ListingFlagStatus.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ListingImage.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/ListingStatus.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/MaterialListing.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/Notification.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/Role.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/User.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/UserRole.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/VerificationAction.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/VerificationLog.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/entity/VerificationStatus.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/exception/GlobalExceptionHandler.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/BusinessProfileRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/EmailOtpRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/ExchangeNegotiationRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/ExchangeRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/ExchangeRequestRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/HandoverProofRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/ListingFlagRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/ListingImageRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/MaterialListingRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/NotificationRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/UserRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/UserRoleRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/repository/VerificationLogRepository.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/security/JwtAuthenticationFilter.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/security/JwtService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/BusinessProfileService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/CircularityReportService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/CustomUserDetailsService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/EmailOtpService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/ExchangeNegotiationService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/ExchangeRequestService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/ExchangeService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/HandoverProofService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/ListingFlagService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/MaterialListingService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/NetworkVerifierService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/NotificationService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/java/com/reloop/service/UserService.java', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/main/resources/application.properties', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'src/test/java/com/reloop/ReLoopMarketApplicationTests.java', LF will be replaced by CRLF the next time Git touches it
+ pom.xml                                            |   8 [32m++[m
+ .../java/com/reloop/config/SecurityConfig.java     |  67 [32m+++++[m[31m-----[m
+ .../java/com/reloop/controller/AuthController.java |  37 [32m++++[m[31m--[m
+ .../controller/BusinessProfileController.java      |  63 [32m++++++++[m[31m-[m
+ .../com/reloop/controller/ExchangeController.java  |  95 [32m++++++++++++[m[31m--[m
+ .../controller/ExchangeNegotiationController.java  |  49 [32m++++++[m[31m-[m
+ .../controller/ExchangeRequestController.java      |  62 [32m+++++++[m[31m--[m
+ .../reloop/controller/HandoverProofController.java |  94 [32m+++++++++++[m[31m--[m
+ .../reloop/controller/ListingFlagController.java   |  29 [32m+++[m[31m--[m
+ .../controller/MaterialListingController.java      |  89 [32m+++++++++++[m[31m--[m
+ .../controller/NetworkVerifierController.java      |  89 [32m++++++++++[m[31m---[m
+ .../reloop/controller/NotificationController.java  |  34 [32m++++[m[31m-[m
+ .../com/reloop/dto/UserRegistrationRequest.java    |   2 [32m+[m
+ .../java/com/reloop/entity/BusinessProfile.java    |  17 [32m+++[m
+ src/main/java/com/reloop/entity/Exchange.java      |  15 [32m+++[m
+ src/main/java/com/reloop/entity/HandoverProof.java |   6 [32m+[m
+ .../java/com/reloop/entity/MaterialListing.java    |   3 [32m+[m
+ src/main/java/com/reloop/entity/User.java          |   6 [32m+[m
+ .../reloop/exception/GlobalExceptionHandler.java   | 106 [32m++++++++++++++[m[31m-[m
+ .../repository/ExchangeNegotiationRepository.java  |   3 [32m+[m
+ .../com/reloop/repository/ExchangeRepository.java  |   3 [32m+[m
+ .../repository/ExchangeRequestRepository.java      |   3 [32m+[m
+ .../reloop/repository/HandoverProofRepository.java |   5 [32m+[m
+ .../reloop/repository/ListingFlagRepository.java   |   5 [32m+[m
+ .../reloop/repository/ListingImageRepository.java  |   2 [32m+[m
+ .../repository/MaterialListingRepository.java      |   2 [32m+[m
+ .../reloop/repository/NotificationRepository.java  |   2 [32m+[m
+ .../java/com/reloop/repository/UserRepository.java |   5 [32m+[m
+ .../com/reloop/repository/UserRoleRepository.java  |   3 [32m+[m
+ .../reloop/security/JwtAuthenticationFilter.java   |   3 [32m+[m[31m-[m
+ .../com/reloop/service/BusinessProfileService.java |  68 [32m+++++++++[m[31m-[m
+ .../reloop/service/CustomUserDetailsService.java   |   1 [32m+[m
+ .../reloop/service/ExchangeNegotiationService.java |  10 [32m+[m[31m-[m
+ .../com/reloop/service/ExchangeRequestService.java |  17 [32m++[m[31m-[m
+ .../java/com/reloop/service/ExchangeService.java   | 114 [32m+++++++++++++++[m[31m-[m
+ .../com/reloop/service/HandoverProofService.java   | 145 [32m++++++++++++++++++++[m[31m-[m
+ .../com/reloop/service/ListingFlagService.java     |  36 [32m++++[m[31m-[m
+ .../com/reloop/service/MaterialListingService.java |   9 [32m+[m[31m-[m
+ .../com/reloop/service/NetworkVerifierService.java |  43 [32m+++++[m[31m-[m
+ .../com/reloop/service/NotificationService.java    |   5 [32m+[m[31m-[m
+ src/main/java/com/reloop/service/UserService.java  |  32 [32m++++[m[31m-[m
+ src/main/resources/application.properties          |  12 [32m+[m[31m-[m
+ 42 files changed, 1245 insertions(+), 154 deletions(-)

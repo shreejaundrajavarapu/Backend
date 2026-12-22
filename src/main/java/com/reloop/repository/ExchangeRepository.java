@@ -15,6 +15,9 @@ public interface ExchangeRepository extends JpaRepository<Exchange, Long> {
     @Query("SELECT e FROM Exchange e WHERE e.exchangeRequest.id = :requestId")
     Optional<Exchange> findByExchangeRequest_Id(Long requestId);
 
+    List<Exchange> findByExchangeRequest_Buyer_IdOrExchangeRequest_MaterialListing_Supplier_User_IdOrderByIdDesc(
+            Long buyerId, Long supplierUserId);
+
     @Query("""
         SELECT e
         FROM Exchange e

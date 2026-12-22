@@ -33,6 +33,12 @@ public class HandoverProof {
     @Column(name = "proof_url", length = 500)
     private String proofUrl;
 
+    @Column(name = "buyer_proof_url", length = 500)
+    private String buyerProofUrl;
+
+    @Column(name = "supplier_proof_url", length = 500)
+    private String supplierProofUrl;
+
     @Column(name = "supplier_confirmed")
     private Boolean supplierConfirmed = false;
 

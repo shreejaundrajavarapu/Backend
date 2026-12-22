@@ -18,6 +18,8 @@ public interface MaterialListingRepository
 
     List<MaterialListing> findBySupplier_Id(Long supplierId);
 
+    List<MaterialListing> findBySupplier_User_Id(Long userId);
+
     List<MaterialListing> findByStatus(ListingStatus status);
 
     @Query("SELECT m FROM MaterialListing m WHERE m.category = :category")

@@ -3,6 +3,7 @@ package com.reloop.service;
 
 import java.time.LocalDateTime;
 
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -18,6 +19,8 @@ public class ListingFlagService {
     private final ListingFlagRepository listingFlagRepository;
     private final MaterialListingRepository materialListingRepository;
     private final UserRepository userRepository;
+    private final UserRoleRepository userRoleRepository;
+    private final NotificationService notificationService;
 
     // Report a listing
     @Transactional
@@ -28,14 +31,31 @@ public class ListingFlagService {
 
         User reporter = userRepository.findById(userId)
                 .orElseThrow(() ->
-                        new RuntimeException("User not found"));
+                        new IllegalArgumentException("User not found"));
+
+        boolean isBuyer = reporter.getUserRoles().stream()
+                .anyMatch(role -> role.getRole() == Role.BUYER);
+        if (!isBuyer) {
+            throw new AccessDeniedException("Only buyers can report listings");
+        }
 
         MaterialListing listing = materialListingRepository.findById(listingId)
                 .orElseThrow(() ->
-                        new RuntimeException("Listing not found"));
+                        new IllegalArgumentException("Listing not found"));
+
+        if (listing.getSupplier() != null
+                && listing.getSupplier().getUser() != null
+                && listing.getSupplier().getUser().getId().equals(userId)) {
+            throw new AccessDeniedException("Suppliers cannot report their own listings");
+        }
 
         if (reason == null || reason.isBlank()) {
-            throw new RuntimeException("Report reason is required");
+            throw new IllegalArgumentException("Report reason is required");
+        }
+
+        if (listingFlagRepository.existsByMaterialListing_IdAndReporter_IdAndStatus(
+                listingId, userId, ListingFlagStatus.PENDING)) {
+            throw new IllegalStateException("You already have a pending report for this listing");
         }
 
         ListingFlag flag = new ListingFlag();
@@ -48,7 +68,15 @@ public class ListingFlagService {
         listing.setStatus(ListingStatus.FLAGGED);
         materialListingRepository.save(listing);
 
-        return listingFlagRepository.save(flag);
+        ListingFlag savedFlag = listingFlagRepository.save(flag);
+        userRoleRepository.findByRole(Role.NETWORK_VERIFIER).stream()
+                .map(UserRole::getUser)
+                .filter(User::isActive)
+                .forEach(verifier -> notificationService.sendNotification(
+                        verifier.getId(),
+                        "Listing flagged for review",
+                        "Listing #" + listingId + " was reported and needs verification."));
+        return savedFlag;
     }
 
     // Network Verifier reviews a listing flag

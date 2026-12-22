@@ -11,5 +11,7 @@ public interface NotificationRepository
 
     List<Notification> findByUser_Id(Long userId);
 
+    List<Notification> findByUser_IdOrderByIdDesc(Long userId);
+
     List<Notification> findByUser_IdAndIsReadFalse(Long userId);
 }

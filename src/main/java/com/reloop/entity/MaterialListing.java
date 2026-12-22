@@ -46,6 +46,9 @@ public class MaterialListing {
             precision = 12, scale = 2)
     private BigDecimal availableQuantity;
 
+    @Column(name = "unit_price", precision = 12, scale = 2)
+    private BigDecimal unitPrice;
+
     @Column(nullable = false, length = 30)
     private String unit;
 

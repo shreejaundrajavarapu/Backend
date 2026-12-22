@@ -10,4 +10,9 @@ public interface HandoverProofRepository
         extends JpaRepository<HandoverProof, Long> {
 
     Optional<HandoverProof> findByExchange_Id(Long exchangeId);
+
+    Optional<HandoverProof> findFirstByProofUrlOrBuyerProofUrlOrSupplierProofUrl(
+            String proofUrl,
+            String buyerProofUrl,
+            String supplierProofUrl);
 }

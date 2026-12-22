@@ -4,6 +4,7 @@ import java.util.List;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.security.access.AccessDeniedException;
 
 import com.reloop.entity.Notification;
 import com.reloop.entity.User;
@@ -48,7 +49,7 @@ public class NotificationService {
             throw new RuntimeException("User not found");
         }
 
-        return notificationRepository.findByUser_Id(userId);
+        return notificationRepository.findByUser_IdOrderByIdDesc(userId);
     }
 
     @Transactional
@@ -58,7 +59,7 @@ public class NotificationService {
                 .orElseThrow(() -> new RuntimeException("Notification not found"));
 
         if (!notification.getUser().getId().equals(userId)) {
-            throw new RuntimeException("You cannot access this notification");
+            throw new AccessDeniedException("You cannot access this notification");
         }
 
         notification.setIsRead(true);

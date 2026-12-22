@@ -1,9 +1,8 @@
-
 package com.reloop.controller;
 
 import java.util.List;
-import java.util.Map;
 import java.util.Locale;
+import java.util.Map;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -13,11 +12,15 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.security.core.userdetails.UserDetailsService;
 
+import com.reloop.dto.ApiDtos.CurrentUserResponse;
 import com.reloop.dto.UserRegistrationRequest;
 import com.reloop.dto.UserResponse;
+import com.reloop.entity.User;
+import com.reloop.repository.UserRepository;
+import com.reloop.security.CurrentUserService;
 import com.reloop.security.JwtService;
+import com.reloop.service.ApiDtoMapper;
 import com.reloop.service.EmailOtpService;
 import com.reloop.service.UserService;
 
@@ -35,7 +38,9 @@ public class AuthController {
     private final JwtService jwtService;
     private final EmailOtpService emailOtpService;
     private final UserService userService;
-    private final UserDetailsService userDetailsService;
+    private final UserRepository userRepository;
+    private final CurrentUserService currentUserService;
+    private final ApiDtoMapper dtoMapper;
 
     public record LoginRequest(
             @NotBlank @Email String email,
@@ -46,14 +51,15 @@ public class AuthController {
             @NotBlank @Email String email
     ) {}
 
-    // Existing login
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest request) {
+
+        String normalizedEmail = request.email().trim().toLowerCase(Locale.ROOT);
 
         Authentication authentication =
                 authenticationManager.authenticate(
                     new UsernamePasswordAuthenticationToken(
-                        request.email().trim().toLowerCase(Locale.ROOT),
+                        normalizedEmail,
                         request.password()
                     )
                 );
@@ -68,12 +74,24 @@ public class AuthController {
                 .map(GrantedAuthority::getAuthority)
                 .toList();
 
+        User user = userRepository.findByEmail(normalizedEmail).orElseThrow();
+        CurrentUserResponse userDto = dtoMapper.toCurrentUser(user);
+
         return new AuthResponse(
                 token,
                 "Bearer",
+                userDto.id(),
+                userDto.name(),
                 userDetails.getUsername(),
-                roles
+                roles,
+                userDto
         );
+    }
+
+    @GetMapping("/me")
+    public ResponseEntity<CurrentUserResponse> getCurrentUser() {
+        User currentUser = currentUserService.getCurrentUser();
+        return ResponseEntity.ok(dtoMapper.toCurrentUser(currentUser));
     }
 
     // Send registration OTP
@@ -119,7 +137,10 @@ public class AuthController {
     public record AuthResponse(
             String token,
             String tokenType,
+            Long id,
+            String name,
             String email,
-            List<String> roles
+            List<String> roles,
+            CurrentUserResponse user
     ) {}
 }

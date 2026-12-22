@@ -29,4 +29,6 @@ public class UserRegistrationRequest {
 
     private String organizationName;
     private String businessType;
+    private String serviceArea;
+    private String gstin;
 }

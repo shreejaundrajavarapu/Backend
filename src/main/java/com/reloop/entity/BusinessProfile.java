@@ -50,4 +50,21 @@ public class BusinessProfile {
 
     @Column(name = "updated_at", insertable = false, updatable = false)
     private LocalDateTime updatedAt;
+
+    @Column(name = "gstin", length = 15)
+    private String gstin;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "gstin_verification_status", nullable = false)
+    private GstinVerificationStatus gstinVerificationStatus = GstinVerificationStatus.PENDING;
+
+    @Column(name = "gstin_verification_notes", columnDefinition = "TEXT")
+    private String gstinVerificationNotes;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "gstin_verified_by")
+    private User gstinVerifiedBy;
+
+    @Column(name = "gstin_verified_at")
+    private LocalDateTime gstinVerifiedAt;
 }
